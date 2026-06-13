@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexora AI — Build Smarter, Ship Faster</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:    #0A0A0F;
+  --paper:  #F7F6F2;
+  --mid:    #E8E6E0;
+  --muted:  #8C8A84;
+  --accent: #FF4D00;
+  --accent2:#1A1AFF;
+  --white:  #FFFFFF;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Space Grotesk', sans-serif; background:var(--paper); color:var(--ink); overflow-x:hidden; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--paper); }
+::-webkit-scrollbar-thumb { background:var(--accent); }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.2rem 4rem;
+  background:rgba(247,246,242,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--mid);
+}
+.nav-logo {
+  font-family:'Space Mono', monospace;
+  font-size:1.2rem; font-weight:700;
+  letter-spacing:-0.02em;
+}
+.nav-logo span { color:var(--accent); }
+.nav-links { display:flex; gap:2.4rem; align-items:center; }
+.nav-links a {
+  text-decoration:none; color:var(--ink);
+  font-size:0.88rem; font-weight:500;
+  letter-spacing:0.01em;
+  transition:color 0.15s;
+}
+.nav-links a:hover { color:var(--accent); }
+.nav-cta {
+  background:var(--ink); color:var(--white) !important;
+  padding:0.55rem 1.3rem; border-radius:2px;
+  transition:background 0.15s !important;
+}
+.nav-cta:hover { background:var(--accent) !important; color:var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:8rem 4rem 4rem;
+  gap:4rem;
+  background:var(--ink);
+  color:var(--white);
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(255,77,0,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 50% at 20% 80%, rgba(26,26,255,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-eyebrow {
+  font-family:'Space Mono', monospace;
+  font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:1.5rem;
+  display:flex; align-items:center; gap:0.75rem;
+}
+.hero-eyebrow::before {
+  content:''; width:28px; height:1px; background:var(--accent);
+}
+.hero h1 {
+  font-size:clamp(2.8rem, 5.5vw, 5rem);
+  font-weight:700; line-height:1.0;
+  letter-spacing:-0.03em;
+  margin-bottom:1.8rem;
+}
+.hero h1 em {
+  font-style:normal;
+  color:var(--accent);
+  display:block;
+}
+.hero-desc {
+  font-size:1.05rem; line-height:1.7;
+  color:#B0AEA8; max-width:440px;
+  margin-bottom:2.5rem;
+}
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-primary {
+  display:inline-block;
+  background:var(--accent); color:var(--white);
+  padding:0.85rem 2rem; border-radius:2px;
+  font-weight:600; font-size:0.9rem;
+  text-decoration:none; letter-spacing:0.02em;
+  transition:opacity 0.15s, transform 0.15s;
+}
+.btn-primary:hover { opacity:0.88; transform:translateY(-2px); }
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  color:var(--white); font-size:0.9rem; font-weight:500;
+  text-decoration:none; padding:0.85rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.25);
+  transition:border-color 0.15s;
+}
+.btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+/* Hero visual — terminal window */
+.hero-visual {
+  position:relative; z-index:2;
+}
+.terminal {
+  background:#111118;
+  border:1px solid #2A2A35;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,0.5);
+}
+.terminal-bar {
+  background:#1C1C25;
+  padding:0.75rem 1rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.dot { width:10px; height:10px; border-radius:50%; }
+.dot-r { background:#FF5F57; }
+.dot-y { background:#FFBD2E; }
+.dot-g { background:#28CA42; }
+.terminal-title {
+  font-family:'Space Mono', monospace;
+  font-size:0.7rem; color:#666;
+  margin-left:auto; margin-right:auto;
+}
+.terminal-body { padding:1.5rem; }
+.terminal-body pre {
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem; line-height:1.9;
+  color:#E0DDD6;
+}
+.t-green { color:#28CA42; }
+.t-orange { color:#FF4D00; }
+.t-blue { color:#6699FF; }
+.t-gray { color:#666; }
+.t-white { color:#fff; }
+.cursor-blink {
+  display:inline-block; width:8px; height:14px;
+  background:#FF4D00; vertical-align:middle;
+  animation:blink 1.1s step-end infinite;
+}
+@keyframes blink { 50% { opacity:0; } }
+
+/* Hero stats strip */
+.hero-stats {
+  grid-column:1/-1;
+  display:flex; gap:0; margin-top:2rem;
+  border-top:1px solid #1F1F28;
+  padding-top:2rem;
+}
+.hero-stat {
+  flex:1; padding-right:2rem;
+  border-right:1px solid #1F1F28;
+  margin-right:2rem;
+}
+.hero-stat:last-child { border-right:none; margin-right:0; }
+.stat-num {
+  font-family:'Space Mono', monospace;
+  font-size:2rem; font-weight:700; color:var(--white);
+  line-height:1;
+}
+.stat-num span { color:var(--accent); }
+.stat-label { font-size:0.78rem; color:#666; margin-top:0.3rem; }
+
+/* ── SECTION BASE ── */
+.section { padding:6rem 4rem; max-width:1200px; margin:0 auto; }
+.section-eyebrow {
+  font-family:'Space Mono', monospace;
+  font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:0.8rem;
+}
+.section-title {
+  font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight:700; line-height:1.1;
+  letter-spacing:-0.025em;
+  color:var(--ink);
+}
+.section-title em { font-style:normal; color:var(--accent); }
+
+/* ── ABOUT ── */
+.about-wrap {
+  padding:6rem 4rem;
+  background:var(--ink);
+  color:var(--white);
+}
+.about-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+}
+.about-label {
+  font-family:'Space Mono', monospace;
+  font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:0.8rem;
+}
+.about-title {
+  font-size:clamp(1.8rem, 3vw, 2.6rem);
+  font-weight:700; line-height:1.1; letter-spacing:-0.02em;
+  margin-bottom:1.5rem;
+}
+.about-body { font-size:0.95rem; line-height:1.8; color:#A0A0A0; }
+.about-body p + p { margin-top:1rem; }
+.about-cards { display:flex; flex-direction:column; gap:1px; }
+.about-card {
+  background:#131318;
+  border:1px solid #222230;
+  padding:1.5rem;
+  transition:border-color 0.2s;
+}
+.about-card:hover { border-color:var(--accent); }
+.about-card-icon { font-size:1.5rem; margin-bottom:0.75rem; }
+.about-card h3 { font-size:1rem; font-weight:600; margin-bottom:0.4rem; }
+.about-card p { font-size:0.83rem; color:#666; line-height:1.6; }
+
+/* ── SERVICES ── */
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1px;
+  margin-top:3.5rem;
+  border:1px solid var(--mid);
+  background:var(--mid);
+}
+.service-card {
+  background:var(--paper);
+  padding:2.5rem 2rem;
+  transition:background 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.service-card::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0;
+  height:3px; background:var(--accent);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.25s ease;
+}
+.service-card:hover { background:#fff; }
+.service-card:hover::after { transform:scaleX(1); }
+.service-num {
+  font-family:'Space Mono', monospace;
+  font-size:0.7rem; color:var(--muted);
+  margin-bottom:1.5rem;
+}
+.service-icon { font-size:2rem; margin-bottom:1rem; }
+.service-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.75rem; letter-spacing:-0.01em; }
+.service-card p { font-size:0.85rem; color:var(--muted); line-height:1.7; }
+
+/* ── HOW IT WORKS ── */
+.how-wrap { background:#F0EEE8; }
+.how-inner { max-width:1200px; margin:0 auto; padding:6rem 4rem; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; margin-top:3.5rem; }
+.step { position:relative; }
+.step:not(:last-child)::after {
+  content:'→';
+  position:absolute; top:2rem; right:-1.5rem;
+  font-size:1.2rem; color:var(--muted);
+}
+.step-num {
+  font-family:'Space Mono', monospace;
+  font-size:0.68rem; color:var(--accent);
+  letter-spacing:0.1em; margin-bottom:1rem;
+}
+.step-dot {
+  width:48px; height:48px; border-radius:50%;
+  background:var(--ink); color:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; margin-bottom:1.2rem;
+}
+.step h3 { font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+.step p { font-size:0.82rem; color:var(--muted); line-height:1.6; }
+
+/* ── PRICING ── */
+.pricing-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem; margin-top:3.5rem;
+}
+.pricing-card {
+  border:1px solid var(--mid);
+  padding:2.5rem;
+  border-radius:2px;
+  position:relative;
+  transition:border-color 0.2s, transform 0.2s;
+}
+.pricing-card:hover { border-color:var(--ink); transform:translateY(-4px); }
+.pricing-card.featured {
+  background:var(--ink); color:var(--white);
+  border-color:var(--ink);
+}
+.pricing-badge {
+  position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+  background:var(--accent); color:var(--white);
+  font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  padding:0.3rem 1rem; border-radius:2px;
+}
+.pricing-plan {
+  font-family:'Space Mono', monospace;
+  font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1rem;
+}
+.pricing-card.featured .pricing-plan { color:#666; }
+.pricing-price {
+  font-size:2.5rem; font-weight:700; letter-spacing:-0.03em;
+  margin-bottom:0.3rem;
+}
+.pricing-price sup { font-size:1.1rem; vertical-align:super; }
+.pricing-period { font-size:0.8rem; color:var(--muted); margin-bottom:1.8rem; }
+.pricing-card.featured .pricing-period { color:#666; }
+.pricing-divider { border:none; border-top:1px solid var(--mid); margin:1.5rem 0; }
+.pricing-card.featured .pricing-divider { border-color:#222; }
+.pricing-features { list-style:none; margin-bottom:2rem; }
+.pricing-features li {
+  font-size:0.85rem; padding:0.45rem 0;
+  display:flex; align-items:center; gap:0.6rem;
+  color:var(--ink);
+}
+.pricing-card.featured .pricing-features li { color:#E0E0E0; }
+.pricing-features li::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; }
+.pricing-btn {
+  display:block; text-align:center;
+  padding:0.8rem; border-radius:2px;
+  font-weight:600; font-size:0.88rem;
+  text-decoration:none; letter-spacing:0.02em;
+  transition:all 0.15s;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+}
+.pricing-btn:hover { background:var(--ink); color:var(--white); }
+.pricing-card.featured .pricing-btn {
+  background:var(--accent); color:var(--white);
+  border-color:var(--accent);
+}
+.pricing-card.featured .pricing-btn:hover { opacity:0.88; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-wrap { background:var(--ink); color:var(--white); }
+.testimonials-inner { max-width:1200px; margin:0 auto; padding:6rem 4rem; }
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3.5rem; }
+.testimonial-card {
+  background:#111118;
+  border:1px solid #1F1F28;
+  padding:2rem;
+  border-radius:2px;
+  transition:border-color 0.2s;
+}
+.testimonial-card:hover { border-color:var(--accent); }
+.testimonial-stars { color:var(--accent); font-size:0.85rem; margin-bottom:1rem; }
+.testimonial-text { font-size:0.88rem; line-height:1.7; color:#B0AEA8; margin-bottom:1.5rem; font-style:italic; }
+.testimonial-author { display:flex; align-items:center; gap:0.75rem; }
+.author-avatar {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--accent); display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.85rem; color:var(--white); flex-shrink:0;
+}
+.author-name { font-weight:600; font-size:0.88rem; }
+.author-role { font-size:0.75rem; color:#555; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background:var(--accent);
+  padding:5rem 4rem;
+  text-align:center;
+}
+.cta-banner h2 {
+  font-size:clamp(1.8rem, 3.5vw, 3rem);
+  font-weight:700; color:var(--white);
+  letter-spacing:-0.025em; margin-bottom:1rem;
+}
+.cta-banner p { color:rgba(255,255,255,0.8); font-size:1rem; margin-bottom:2rem; }
+.btn-white-cta {
+  display:inline-block;
+  background:var(--white); color:var(--accent);
+  padding:0.9rem 2.2rem; border-radius:2px;
+  font-weight:700; font-size:0.95rem;
+  text-decoration:none; letter-spacing:0.02em;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.btn-white-cta:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+
+/* ── FOOTER ── */
+footer {
+  background:#050508;
+  color:#888;
+  padding:4rem 4rem 2rem;
+}
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid #111;
+}
+.footer-brand .logo-f {
+  font-family:'Space Mono', monospace;
+  font-size:1.1rem; font-weight:700; color:var(--white);
+  margin-bottom:1rem;
+}
+.footer-brand .logo-f span { color:var(--accent); }
+.footer-brand p { font-size:0.82rem; line-height:1.7; max-width:220px; }
+.footer-col h4 { font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--white); margin-bottom:1.2rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li + li { margin-top:0.7rem; }
+.footer-col ul a { text-decoration:none; color:#666; font-size:0.83rem; transition:color 0.15s; }
+.footer-col ul a:hover { color:var(--accent); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-bottom p { font-size:0.78rem; }
+.footer-badge {
+  font-family:'Space Mono', monospace;
+  font-size:0.68rem; color:var(--accent);
+  border:1px solid var(--accent);
+  padding:0.3rem 0.8rem; border-radius:2px;
+  letter-spacing:0.08em;
+}
+
+/* ── ANIMATIONS ── */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  nav { padding:1rem 1.5rem; }
+  .nav-links { gap:1.2rem; }
+  .hero { grid-template-columns:1fr; padding:7rem 1.5rem 3rem; gap:2.5rem; }
+  .hero h1 { font-size:2.8rem; }
+  .hero-visual { order:-1; }
+  .hero-stats { flex-wrap:wrap; gap:1.5rem; }
+  .hero-stat { border-right:none; flex:0 0 calc(50% - 1rem); }
+  .section, .how-inner, .testimonials-inner { padding:4rem 1.5rem; }
+  .about-inner { grid-template-columns:1fr; gap:2.5rem; }
+  .services-grid { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr 1fr; }
+  .step:not(:last-child)::after { display:none; }
+  .pricing-grid { grid-template-columns:1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .cta-banner { padding:4rem 1.5rem; }
+  footer { padding:3rem 1.5rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nexora<span>.</span>AI</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">AI-Powered Infrastructure</div>
+    <h1>Build Smarter.<br><em>Ship Faster.</em><br>Scale Anywhere.</h1>
+    <p class="hero-desc">Nexora AI gives your engineering team production-ready AI models, APIs, and automation pipelines — without the months of ML infrastructure work.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Start Free Trial →</a>
+      <a href="#how" class="btn-secondary">See how it works ↓</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">nexora-cli — bash</span>
+      </div>
+      <div class="terminal-body">
+        <pre>
+<span class="t-gray">$</span> <span class="t-white">nexora init my-project</span>
+
+<span class="t-green">✔</span> Project scaffolded
+<span class="t-green">✔</span> AI models configured
+<span class="t-green">✔</span> API endpoints ready
+
+<span class="t-gray">$</span> <span class="t-white">nexora deploy --env production</span>
+
+<span class="t-blue">→</span> Building containers...
+<span class="t-blue">→</span> Running inference tests...
+<span class="t-blue">→</span> Pushing to edge nodes...
+
+<span class="t-green">✔</span> Deployed in <span class="t-orange">4.2s</span>
+<span class="t-green">✔</span> Live at <span class="t-orange">api.nexora.ai/v1</span>
+
+<span class="t-gray">$</span> <span class="cursor-blink"></span>
+        </pre>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-num">10x<span>+</span></div>
+      <div class="stat-label">Faster deployment than building in-house</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">99<span>.9%</span></div>
+      <div class="stat-label">Uptime SLA across all plans</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">2.4<span>M</span></div>
+      <div class="stat-label">API calls processed daily</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Companies building with Nexora</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-wrap" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="about-label reveal">About Nexora AI</div>
+      <h2 class="about-title reveal">We make AI accessible to every engineering team.</h2>
+      <div class="about-body reveal">
+        <p>Founded in 2023, Nexora AI was built by ex-engineers from Google DeepMind, OpenAI, and Meta AI who were tired of watching great product teams struggle with ML infrastructure.</p>
+        <p>We abstract away the hard parts — model training, vector databases, inference optimization, monitoring — so your team can focus on what actually matters: building products your users love.</p>
+        <p>From early-stage startups to Series B companies, Nexora powers AI features that ship on time and scale without surprises.</p>
+      </div>
+    </div>
+    <div class="about-cards">
+      <div class="about-card reveal">
+        <div class="about-card-icon">🏗️</div>
+        <h3>Built for Production</h3>
+        <p>Not a demo environment. Every feature is designed to handle real traffic, real edge cases, and real consequences.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">🔒</div>
+        <h3>Security First</h3>
+        <p>SOC 2 Type II certified. Your data never trains our shared models. Full data residency controls available.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon">⚡</div>
+        <h3>Obsessively Fast</h3>
+        <p>Sub-100ms inference latency on our global edge network. No cold starts. No queues during traffic spikes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="services">
+  <div class="section">
+    <div class="section-eyebrow reveal">What We Build</div>
+    <h2 class="section-title reveal">Six products.<br><em>One platform.</em></h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">🧠</div>
+        <h3>NexoraLLM</h3>
+        <p>Fine-tune and deploy large language models on your own data. Custom embeddings, RAG pipelines, and chat APIs out of the box.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">👁️</div>
+        <h3>VisionAPI</h3>
+        <p>Image classification, object detection, and OCR pipelines with pre-trained and custom model support. REST or gRPC.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">📊</div>
+        <h3>PredictFlow</h3>
+        <p>Time-series forecasting and anomaly detection for business metrics. Connect your data warehouse in minutes.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">🤖</div>
+        <h3>AgentKit</h3>
+        <p>Build autonomous AI agents that browse, call APIs, write code, and take actions — with full audit trails.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon">🗄️</div>
+        <h3>VectorDB</h3>
+        <p>Managed vector database with hybrid search (dense + sparse). Scales to billions of embeddings with millisecond queries.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon">📡</div>
+        <h3>ModelMonitor</h3>
+        <p>Drift detection, performance tracking, and automated retraining triggers. Keep your models sharp over time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-wrap" id="how">
+  <div class="how-inner">
+    <div class="section-eyebrow reveal">The Process</div>
+    <h2 class="section-title reveal">From zero to <em>production AI</em><br>in four steps.</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">STEP 01</div>
+        <div class="step-dot">🔗</div>
+        <h3>Connect Your Data</h3>
+        <p>Link your database, S3 bucket, or data warehouse. We handle schema inference and data validation automatically.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 02</div>
+        <div class="step-dot">⚙️</div>
+        <h3>Configure Your Model</h3>
+        <p>Pick a base model, set your task type, and configure fine-tuning parameters through our dashboard or CLI.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 03</div>
+        <div class="step-dot">🚀</div>
+        <h3>Deploy to Edge</h3>
+        <p>One command deploys your model to our global edge network. Versioning, rollback, and A/B testing included.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 04</div>
+        <div class="step-dot">📈</div>
+        <h3>Monitor & Improve</h3>
+        <p>Real-time metrics, user feedback loops, and automatic retraining keep your model accurate as the world changes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing">
+  <div class="section">
+    <div class="section-eyebrow reveal">Pricing</div>
+    <h2 class="section-title reveal">Simple pricing.<br><em>No surprises.</em></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price"><sup>$</sup>49</div>
+        <div class="pricing-period">per month, billed annually</div>
+        <hr class="pricing-divider"/>
+        <ul class="pricing-features">
+          <li>1 AI model deployment</li>
+          <li>100K API calls/month</li>
+          <li>VectorDB up to 1M vectors</li>
+          <li>Community support</li>
+          <li>Basic monitoring dashboard</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Growth</div>
+        <div class="pricing-price"><sup>$</sup>199</div>
+        <div class="pricing-period">per month, billed annually</div>
+        <hr class="pricing-divider"/>
+        <ul class="pricing-features">
+          <li>10 model deployments</li>
+          <li>5M API calls/month</li>
+          <li>VectorDB up to 100M vectors</li>
+          <li>Fine-tuning & AgentKit access</li>
+          <li>Priority email support</li>
+          <li>Advanced monitoring + alerts</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Start Free Trial</a>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-period">volume discounts available</div>
+        <hr class="pricing-divider"/>
+        <ul class="pricing-features">
+          <li>Unlimited model deployments</li>
+          <li>Unlimited API calls</li>
+          <li>Dedicated infrastructure</li>
+          <li>SOC 2 & custom data residency</li>
+          <li>Dedicated solutions engineer</li>
+          <li>99.99% uptime SLA</li>
+        </ul>
+        <a href="#contact" class="pricing-btn">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-wrap">
+  <div class="testimonials-inner">
+    <div class="section-eyebrow reveal" style="color:var(--accent)">What Customers Say</div>
+    <h2 class="section-title reveal" style="color:#fff">Teams that ship <em>AI features</em><br>without the headaches.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We replaced 3 months of ML infra work with a one-week Nexora integration. Our recommendation engine went live before our competitor even started building theirs."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PK</div>
+          <div>
+            <div class="author-name">Priya K.</div>
+            <div class="author-role">CTO, Shopwave</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The AgentKit product alone saved our ops team 20+ hours a week. The audit trail feature made our compliance team actually happy about AI automation."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Marcus R.</div>
+            <div class="author-role">VP Engineering, Lumenix</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Sub-100ms latency isn't marketing copy — we measured it. Nexora's edge deployment handles our India traffic at the same speed as US traffic. Game-changer."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AT</div>
+          <div>
+            <div class="author-name">Arjun T.</div>
+            <div class="author-role">Founder, DataStack.io</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner" id="contact">
+  <h2>Ready to ship AI features<br>that actually work?</h2>
+  <p>Start your 14-day free trial. No credit card required. Cancel anytime.</p>
+  <a href="#" class="btn-white-cta">Create Your Free Account →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-f">Nexora<span>.</span>AI</div>
+      <p>AI infrastructure for engineering teams who want to build, not babysit models.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">NexoraLLM</a></li>
+        <li><a href="#">VisionAPI</a></li>
+        <li><a href="#">PredictFlow</a></li>
+        <li><a href="#">AgentKit</a></li>
+        <li><a href="#">VectorDB</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">API Reference</a></li>
+        <li><a href="#">Status Page</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Nexora AI, Inc. All rights reserved.</p>
+    <div class="footer-badge">Built with AI Tools</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 70);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
